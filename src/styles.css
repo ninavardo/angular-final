@@ -1,0 +1,72 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: #1a1a1a;
+  color: #fff;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+img {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 15px;
+  background: #fff;
+  color: #111;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn.light {
+  background: #fff;
+  color: #111;
+}
+
+.btn.dark {
+  background: #111;
+  color: #fff;
+}
+
+.btn.ghost.light {
+  background: transparent;
+  color: #fff;
+  border-color: #fff;
+}
+
+.btn.ghost.dark {
+  background: transparent;
+  color: #111;
+  border-color: #111;
+}
+
+.error {
+  color: #ff8d8d;
+  font-size: 13px;
+}
+
+.ok {
+  color: #9be59b;
+  font-size: 14px;
+}

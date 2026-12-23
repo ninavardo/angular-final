@@ -1,0 +1,6 @@
+<app-navbar (menuClick)="toggleMenu()"></app-navbar>
+<app-sidebar [open]="menuOpen" (closeMenu)="closeMenu()"></app-sidebar>
+<main>
+  <router-outlet />
+</main>
+<app-footer></app-footer>
