@@ -1,0 +1,25 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <a routerLink="/models/air-x" routerLinkActive="active" appHighlight>Air X</a>
+    <a routerLink="/models/lexo-z" routerLinkActive="active" appHighlight>Lexo Z</a>
+    <a routerLink="/models/gravity-9" routerLinkActive="active" appHighlight>Gravity 9</a>
+  </div>
+
+  <a routerLink="/" class="logo">
+    <img src="/images/logo.svg" alt="HypeDash" />
+  </a>
+
+  <div class="nav-right">
+    <a routerLink="/shop" routerLinkActive="active" appHighlight>Shop</a>
+    @if (user) {
+      <a routerLink="/account" routerLinkActive="active" appHighlight>Account</a>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active" appHighlight>Account</a>
+    }
+    <button class="menu-btn" type="button" (click)="openMenu()" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>

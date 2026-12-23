@@ -1,0 +1,66 @@
+.footer {
+  background: #1a1a1a;
+  padding: 50px 8% 30px;
+}
+
+.news {
+  max-width: 520px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.news h2 {
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+.news form {
+  display: flex;
+  border-bottom: 1px solid #888;
+}
+
+.news input {
+  flex: 1;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  padding: 10px 0;
+  outline: none;
+}
+
+.news button {
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: 80px;
+  margin-bottom: 30px;
+}
+
+.links a {
+  display: block;
+  color: #bbb;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.copy {
+  text-align: center;
+  color: #777;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .links {
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    text-align: center;
+  }
+}

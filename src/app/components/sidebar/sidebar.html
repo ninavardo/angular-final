@@ -1,0 +1,21 @@
+<div class="overlay" [ngClass]="{ show: open }" (click)="close()"></div>
+<aside class="sidebar" [ngClass]="{ open: open }">
+  <button class="close-btn" type="button" (click)="close()">Close</button>
+  <a routerLink="/" (click)="close()">Home</a>
+  <a routerLink="/shop" (click)="close()">Shop</a>
+  <a routerLink="/models/air-x" (click)="close()">Air X</a>
+  <a routerLink="/models/lexo-z" (click)="close()">Lexo Z</a>
+  <a routerLink="/models/gravity-9" (click)="close()">Gravity 9</a>
+  <a routerLink="/test-drive" (click)="close()">Test Drive</a>
+  <a routerLink="/charging" (click)="close()">Charging</a>
+  @if (user) {
+    <a routerLink="/account" (click)="close()">My Account</a>
+    @if (user.role === 'admin') {
+      <a routerLink="/admin" (click)="close()">Admin Panel</a>
+    }
+    <button type="button" class="logout" (click)="logout()">Logout</button>
+  } @else {
+    <a routerLink="/login" (click)="close()">Login</a>
+    <a routerLink="/register" (click)="close()">Create Account</a>
+  }
+</aside>

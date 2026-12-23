@@ -1,0 +1,55 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+  z-index: 30;
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -280px;
+  width: 280px;
+  height: 100%;
+  background: #111;
+  z-index: 40;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: 0.25s;
+}
+
+.sidebar.open {
+  right: 0;
+}
+
+.sidebar a,
+.logout,
+.close-btn {
+  color: #fff;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.close-btn {
+  color: #f5c518;
+  margin-bottom: 10px;
+}
+
+.logout {
+  color: #f5c518;
+}
