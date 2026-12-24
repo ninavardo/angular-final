@@ -1,0 +1,144 @@
+<section class="hero" [ngStyle]="{ backgroundImage: 'url(/images/hero.jpg)' }">
+  <div class="hero-copy">
+    <a routerLink="/test-drive" class="btn ghost light">Test Drive</a>
+  </div>
+</section>
+
+<section class="split dark">
+  <div class="copy">
+    <p class="eyebrow">Accelerate into a New Era</p>
+    <h1>Lexo Z</h1>
+    <p>A sport coupe with a lower stance, faster charging and a cabin made for longer drives.</p>
+    <p>Dual motor power keeps the car quiet while still feeling quick from a stop.</p>
+    <div class="btns">
+      <a routerLink="/models/lexo-z" class="btn light">Order Now</a>
+      <a routerLink="/models/lexo-z" class="btn ghost light">Learn More</a>
+    </div>
+  </div>
+  <div class="photo" [ngStyle]="{ backgroundImage: 'url(/images/lexo.jpg)' }"></div>
+</section>
+
+<section class="split light">
+  <div class="copy">
+    <h1>Air X</h1>
+    <p class="sub">Accelerate into a New Era</p>
+    <p>The everyday sedan of the lineup. Easy to park, long range and simple to live with.</p>
+    <div class="btns">
+      <a routerLink="/models/air-x" class="btn dark">Order Now</a>
+      <a routerLink="/models/air-x" class="btn ghost dark">Learn More</a>
+    </div>
+  </div>
+  <img src="/images/airx.jpg" alt="Air X" />
+</section>
+
+@if (featured) {
+  <section class="specs-hero" [ngStyle]="{ backgroundImage: 'url(/images/specs.jpg)' }">
+    <div class="spec-box">
+      <h3>Model {{ featured.name }} Specification</h3>
+      <div class="spec-grid">
+        <div>
+          <p>Range (EPA est.)</p>
+          <strong>{{ featured.specs.range }}</strong>
+        </div>
+        <div>
+          <p>Peak Power</p>
+          <strong>{{ featured.specs.power }}</strong>
+        </div>
+        <div>
+          <p>Towing</p>
+          <strong>{{ featured.specs.towing }}</strong>
+        </div>
+        <div>
+          <p>Drag Coefficient</p>
+          <strong>{{ featured.specs.drag }}</strong>
+        </div>
+        <div>
+          <p>Acceleration</p>
+          <strong>{{ featured.specs.acceleration }}</strong>
+        </div>
+        <div>
+          <p>Wheels</p>
+          <strong>{{ featured.specs.wheels }}</strong>
+        </div>
+        <div>
+          <p>Seating</p>
+          <strong>{{ featured.specs.seating }}</strong>
+        </div>
+        <div>
+          <p>Top Speed</p>
+          <strong>{{ featured.specs.top_speed }}</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+}
+
+<section class="stats">
+  <div>
+    <h3>1200+</h3>
+    <p>hp</p>
+    <span>Max Power</span>
+  </div>
+  <div>
+    <h3>&lt;2</h3>
+    <p>sec</p>
+    <span>0-60mph</span>
+  </div>
+  <div>
+    <h3>12</h3>
+    <p>mins</p>
+    <span>Minutes to charge 200 miles</span>
+  </div>
+  <div>
+    <h3>516</h3>
+    <p>mi</p>
+    <span>EPA estimated range up to</span>
+  </div>
+</section>
+
+<section class="gallery">
+  <figure>
+    <img src="/images/interior1.jpg" alt="Impeccable Design" />
+    <figcaption>Impeccable Design</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/drive.jpg" alt="Elevated Performance" />
+    <figcaption>Elevated Performance</figcaption>
+  </figure>
+  <figure>
+    <img src="/images/interior3.jpg" alt="Great Interiors" />
+    <figcaption>Great Interiors</figcaption>
+  </figure>
+</section>
+
+<section class="sustain">
+  <img src="/images/charging.jpg" alt="Charging" />
+  <div>
+    <h2>Drive a sustainable future</h2>
+    <p>Every HyperDash model is fully electric. Charge at home, at work or on the road with our partner stations.</p>
+    <a routerLink="/charging" class="btn light">See charging</a>
+  </div>
+</section>
+
+<section class="models">
+  <h2>Our Models</h2>
+  <div class="cards">
+    @for (car of cars; track car.id) {
+      <app-car-card [car]="car" (selected)="book($event)"></app-car-card>
+    }
+  </div>
+</section>
+
+<section class="stories">
+  <h2>Our Stories</h2>
+  <div class="story-row">
+    @for (story of stories; track story.title) {
+      <app-story-card
+        [title]="story.title"
+        [text]="story.text"
+        [image]="story.image"
+        [date]="story.date"
+      ></app-story-card>
+    }
+  </div>
+</section>

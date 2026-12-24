@@ -1,0 +1,11 @@
+<section class="specs">
+  <h3>{{ title }}</h3>
+  <div class="grid">
+    @for (item of specs | keyvalue; track item.key) {
+      <div>
+        <p class="label">{{ item.key.replace('_', ' ') }}</p>
+        <p>{{ item.value }}</p>
+      </div>
+    }
+  </div>
+</section>
