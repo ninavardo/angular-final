@@ -1,0 +1,26 @@
+@if (error) {
+  <section class="page">
+    <p>{{ error }}</p>
+    <a routerLink="/shop">Back to shop</a>
+  </section>
+}
+
+@if (car) {
+  <section class="hero">
+    <img [src]="car.image" [alt]="car.name" />
+    <div class="info">
+      <p class="cat">{{ car.category | uppercase }}</p>
+      <h1>{{ car.name }}</h1>
+      <p class="price">{{ car.price | currency: 'USD':'symbol':'1.0-0' }}</p>
+      <p>{{ car.description }}</p>
+      <p>Range: {{ car.range_miles | miles }} · {{ car.acceleration }} · {{ car.power }} hp</p>
+      <div class="btns">
+        <button type="button" class="btn light" (click)="book()">Book Test Drive</button>
+        <a routerLink="/shop" class="btn ghost light">Back to shop</a>
+      </div>
+    </div>
+  </section>
+  <section class="page">
+    <app-spec-list [specs]="car.specs" [title]="'Model ' + car.name + ' Specification'"></app-spec-list>
+  </section>
+}

@@ -1,0 +1,52 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  min-height: 520px;
+  background: #111;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.info {
+  padding: 50px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cat {
+  color: #f5c518;
+}
+
+.price {
+  font-size: 24px;
+  margin: 8px 0 14px;
+}
+
+.btns {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.page {
+  padding: 30px 8% 50px;
+}
+
+.page a {
+  color: #f5c518;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero img {
+    height: 280px;
+  }
+}
