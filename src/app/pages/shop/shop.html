@@ -1,0 +1,25 @@
+<section class="page">
+  <h1>Shop</h1>
+  <p>Pick a model, check the range and book a test drive.</p>
+
+  <div class="filters">
+    <button type="button" [ngClass]="{ active: category === '' }" (click)="setCategory('')">All</button>
+    <button type="button" [ngClass]="{ active: category === 'sedan' }" (click)="setCategory('sedan')">Sedan</button>
+    <button type="button" [ngClass]="{ active: category === 'coupe' }" (click)="setCategory('coupe')">Coupe</button>
+    <button type="button" [ngClass]="{ active: category === 'suv' }" (click)="setCategory('suv')">SUV</button>
+    <input type="text" [(ngModel)]="search" placeholder="Search model" (keyup.enter)="loadCars()" />
+    <button type="button" class="search" (click)="loadCars()">Search</button>
+  </div>
+
+  @if (loading) {
+    <p>Loading cars...</p>
+  } @else if (cars.length === 0) {
+    <p>No cars found.</p>
+  } @else {
+    <div class="cards">
+      @for (car of cars; track car.id) {
+        <app-car-card [car]="car" (selected)="book($event)"></app-car-card>
+      }
+    </div>
+  }
+</section>

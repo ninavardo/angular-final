@@ -1,0 +1,12 @@
+<article class="card">
+  <img [src]="car.image" [alt]="car.name" />
+  <div class="info">
+    <p class="cat">{{ car.category | uppercase }}</p>
+    <h3>{{ car.name }}</h3>
+    <p>{{ car.price | currency: 'USD':'symbol':'1.0-0' }} · {{ car.range_miles | miles }}</p>
+    <div class="actions">
+      <a [routerLink]="['/models', car.slug]" class="btn">Learn More</a>
+      <button type="button" class="btn ghost" (click)="pick()">Book Drive</button>
+    </div>
+  </div>
+</article>
